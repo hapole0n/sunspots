@@ -1,0 +1,7 @@
+[
+  "Najwyższą medianę ma okres IV (92,8), a najniższą okres III (60,8); stosunek tych median wynosi 1,53.",
+  "Rozrzut środkowej połowy wartości jest największy w okresie V (IQR = 112,1), a najmniejszy w okresie III (IQR = 81,3).",
+  "Średnia przewyższa medianę w 5 z 5 okresów, a współczynnik skośności wynosi od 0,50 do 0,87, co oznacza rozkłady prawostronnie skośne.",
+  "Wartości odstające według reguły Tukeya występują w okresach: I (8), III (8); są to miesiące wokół maksimów najsilniejszych cykli, a nie błędy danych.",
+  "Największy udział miesięcy z SN &lt; 20 ma okres III (25,7%), a miesięcy z SN &gt; 150 okres IV (23,6%)."
+]

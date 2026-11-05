@@ -1,0 +1,10 @@
+{
+  "szerokosc": 25,
+  "liczba_przedzialow": 12,
+  "gorna_granica": 300,
+  "min_licznosc": 5,
+  "min_licznosc_niepustego": 5,
+  "przedzialy_1_do_4": 0,
+  "h_min_okresy": 18.526994643193788,
+  "h_max_okresy": 28.255881213288383
+}
