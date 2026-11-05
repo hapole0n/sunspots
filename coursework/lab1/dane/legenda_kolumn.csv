@@ -1,0 +1,8 @@
+﻿Nr kolumny;Kod (w programach);Nagłówek (tytuł);Opis;Jednostka
+1;rok;Rok;Rok kalendarzowy (kalendarz gregoriański).;–
+2;miesiac;Miesiąc;Numer miesiąca w roku, od 1 do 12.;–
+3;data_ulamkowa;Data (ułamek roku);Środek danego miesiąca zapisany jako ułamek roku.;rok
+4;sn;Wygładzona całkowita liczba plam słonecznych (13 mies.);"Całkowita liczba plam słonecznych (wersja 2.0) po wygładzeniu 13-miesięczną średnią kroczącą; −1 oznacza brak wartości.";– (wskaźnik bezwymiarowy)
+5;odch_std;Odchylenie standardowe;"Wygładzona średnia z odchyleń standardowych wartości miesięcznych; −1 oznacza brak wartości.";–
+6;liczba_obs;Liczba obserwacji;"Liczba obserwacji, z których policzono średnią miesięczną miesiąca środkowego; −1 oznacza brak wartości.";–
+7;status;Status (1 – ostateczna, 0 – tymczasowa);Znacznik SILSO: 1 – wartość ostateczna, 0 – wartość tymczasowa, która może jeszcze zostać poprawiona.;–
