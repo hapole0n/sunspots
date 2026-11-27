@@ -1,0 +1,35 @@
+{
+  "csv": {
+    "url": "https://www.sidc.be/SILSO/INFO/snmstotcsv.php",
+    "url_koncowy": "https://www.sidc.be/SILSO/INFO/snmstotcsv.php",
+    "plik": "SN_ms_tot_V2.0.csv",
+    "data_czas_utc": "2026-11-05T08:34:16+00:00",
+    "sha256": "6556ec0b65f608a27d7c559feb0177c91c6340ca4b7b31d016dacbbeaca176e3",
+    "rozmiar_B": 126692,
+    "liczba_wierszy": 3334,
+    "content_type": "text/csv;charset=UTF-8",
+    "last_modified": null
+  },
+  "txt": {
+    "url": "https://www.sidc.be/SILSO/DATA/SN_ms_tot_V2.0.txt",
+    "url_koncowy": "https://www.sidc.be/SILSO/DATA/SN_ms_tot_V2.0.txt",
+    "plik": "SN_ms_tot_V2.0.txt",
+    "data_czas_utc": "2026-11-05T08:34:17+00:00",
+    "sha256": "c735c79921abfc68095dba842f306bb5eebf705617747615a34d44c003e80aa5",
+    "rozmiar_B": 126692,
+    "liczba_wierszy": 3334,
+    "content_type": "text/plain",
+    "last_modified": "Sun, 01 Nov 2026 09:45:08 GMT"
+  },
+  "cyclesminmax": {
+    "url": "https://www.sidc.be/SILSO/cyclesminmax",
+    "url_koncowy": "https://www.sidc.be/SILSO/cyclesminmax",
+    "plik": "cyclesminmax.html",
+    "data_czas_utc": "2026-11-05T08:34:18+00:00",
+    "sha256": "4b781c420ac79892fbd97e6ee39fee5acb0803b062a6eab7c99c893a391e90d9",
+    "rozmiar_B": 53497,
+    "liczba_wierszy": 1117,
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": "Wed, 04 Nov 2026 23:15:10 GMT"
+  }
+}
