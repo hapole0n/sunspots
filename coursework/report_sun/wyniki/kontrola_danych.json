@@ -1,0 +1,103 @@
+{
+ "pliki": {
+  "csv": {
+   "plik": "SN_ms_tot_V2.0.csv",
+   "sha256": "6556ec0b65f608a27d7c559feb0177c91c6340ca4b7b31d016dacbbeaca176e3",
+   "pobrano_utc": "2026-11-05T08:34:16+00:00",
+   "url": "https://www.sidc.be/SILSO/INFO/snmstotcsv.php"
+  },
+  "txt": {
+   "plik": "SN_ms_tot_V2.0.txt",
+   "sha256": "c735c79921abfc68095dba842f306bb5eebf705617747615a34d44c003e80aa5",
+   "pobrano_utc": "2026-11-05T08:34:17+00:00",
+   "url": "https://www.sidc.be/SILSO/DATA/SN_ms_tot_V2.0.txt"
+  },
+  "cyclesminmax": {
+   "plik": "cyclesminmax.html",
+   "sha256": "4b781c420ac79892fbd97e6ee39fee5acb0803b062a6eab7c99c893a391e90d9",
+   "pobrano_utc": "2026-11-05T08:34:18+00:00",
+   "url": "https://www.sidc.be/SILSO/cyclesminmax"
+  }
+ },
+ "sprawdzenia": [
+  {
+   "sprawdzenie": "Sumy SHA-256 plików (CSV, TXT, tabela cykli)",
+   "oczekiwane": "zgodne z pobranie.json (5.11.2026)",
+   "faktyczne": "zgodne",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Liczba wierszy i zakres",
+   "oczekiwane": "3334 wiersze, 1749-01 … 2026-10",
+   "faktyczne": "3334 wierszy, 1749-01 … 2026-10",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Kolejne miesiące bez luk i powtórzeń",
+   "oczekiwane": "krok 1 miesiąc",
+   "faktyczne": "kroki różne od 1: 0",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Zgodność CSV ↔ TXT",
+   "oczekiwane": "0 różnic",
+   "faktyczne": "różnic: 0",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Wartości SN (bez −1)",
+   "oczekiwane": "3322, 1749-07 … 2026-04, ciągły blok",
+   "faktyczne": "3322, 1749-07 … 2026-04",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Zakres SN",
+   "oczekiwane": "0,0 … 285,0",
+   "faktyczne": "0,0 … 285,0",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Wartości tymczasowe z SN",
+   "oczekiwane": "4 (2026-01 … 2026-04)",
+   "faktyczne": "4 (2026-01 … 2026-04)",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Tabela cykli SILSO",
+   "oczekiwane": "25 cykli; daty maksimów = maksima danych w cyklach",
+   "faktyczne": "25 cykli, daty zgodne",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Wartości min./maks. z tabeli SILSO a dane",
+   "oczekiwane": "różnice ≤ 0,1",
+   "faktyczne": "cykl 3: maks. 264,3 (SILSO 264,2); cykl 7: min. 0,2 (SILSO 0,1); cykl 16: min. 9,4 (SILSO 9,3)",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Cykle pełne (od minimum do minimum)",
+   "oczekiwane": "1–24 (cykl 25 trwa)",
+   "faktyczne": "1–24",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Miesiące przed początkiem cyklu 1",
+   "oczekiwane": "1749-07 … 1755-01 (koniec cyklu 0)",
+   "faktyczne": "67 mies.",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Wybrane okresy (zadanie 3)",
+   "oczekiwane": "5 pełnych cykli, żadne dwa nie następują po sobie",
+   "faktyczne": "6, 10, 14, 19, 24",
+   "wynik": "OK"
+  },
+  {
+   "sprawdzenie": "Dwa okresy do osobnego wykresu (zadanie 1)",
+   "oczekiwane": "2 z 5 wybranych cykli",
+   "faktyczne": "19, 24",
+   "wynik": "OK"
+  }
+ ],
+ "wszystkie_ok": true
+}
