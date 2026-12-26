@@ -497,10 +497,120 @@ def printer():
     return im
 
 
+def humanoid():
+    im, d = _new()
+    d.rectangle([11, 27, 14, 30], fill=G, outline=K)
+    d.rectangle([17, 27, 20, 30], fill=G, outline=K)
+    for x in (2, 25):
+        d.rectangle([x, 16, x + 4, 26], fill=W, outline=K)
+        d.rectangle([x + 1, 21, x + 3, 22], fill=N)
+    d.polygon([(7, 15), (24, 15), (22, 27), (9, 27)], fill=W, outline=K)
+    d.line([(9, 26), (22, 26)], fill=G)
+    d.polygon([(13, 18), (18, 18), (16, 22), (15, 22)], fill=R)
+    d.rectangle([14, 13, 17, 15], fill=D, outline=K)
+    d.rectangle([9, 2, 22, 13], fill=W, outline=K)
+    for q in ((9, 2), (22, 2), (9, 13), (22, 13)):
+        d.point(q, fill=(0, 0, 0, 0))
+    for q in ((10, 3), (21, 3), (10, 12), (21, 12)):
+        d.point(q, fill=K)
+    d.rectangle([11, 5, 20, 9], fill=DK)
+    d.rectangle([13, 6, 14, 8], fill=C)
+    d.rectangle([17, 6, 18, 8], fill=C)
+    return im
+
+
+def capybara():
+    im, d = _new()
+    futro, jasne = (186, 138, 78, 255), (214, 168, 104, 255)
+    d.ellipse([3, 12, 28, 31], fill=futro, outline=K)
+    d.line([(4, 30), (27, 30)], fill=K)
+    d.rectangle([0, 31, 31, 31], fill=(0, 0, 0, 0))
+    for x in (6, 21):
+        d.ellipse([x, 1, x + 4, 6], fill=BR, outline=K)
+    d.rounded_rectangle([6, 3, 25, 21], 7, fill=futro, outline=K)
+    d.line([(11, 5), (20, 5)], fill=jasne)
+    d.rounded_rectangle([10, 11, 21, 20], 3, fill=BR, outline=K)
+    d.rectangle([12, 13, 13, 14], fill=K)
+    d.rectangle([18, 13, 19, 14], fill=K)
+    d.line([(14, 17), (17, 17)], fill=K)
+    d.rectangle([9, 8, 10, 9], fill=K)
+    d.rectangle([21, 8, 22, 9], fill=K)
+    d.rectangle([8, 26, 12, 29], fill=BR)
+    d.rectangle([19, 26, 23, 29], fill=BR)
+    return im
+
+
+def cup():
+    im, d = _new()
+    for x in (3, 21):
+        d.ellipse([x, 5, x + 7, 14], outline=K)
+        d.ellipse([x + 1, 6, x + 6, 13], outline=Y)
+        d.ellipse([x + 2, 7, x + 5, 12], outline=K)
+    d.polygon([(8, 3), (23, 3), (22, 12), (18, 18), (13, 18), (9, 12)], fill=Y, outline=K)
+    d.line([(10, 5), (11, 12)], fill=(255, 244, 180, 255))
+    d.rectangle([14, 18, 17, 23], fill=O, outline=K)
+    d.rectangle([9, 23, 22, 28], fill=BR, outline=K)
+    d.line([(10, 24), (21, 24)], fill=SKD)
+    for q in ((14, 6), (15, 5), (16, 5), (17, 6), (17, 7), (16, 8), (15, 9), (14, 10), (14, 11), (15, 11), (16, 11), (17, 11)):
+        d.point(q, fill=N)
+    return im
+
+
+def moon():
+    im, d = _new()
+    kolo = lambda x, y, sx, sy, r: (x - sx) ** 2 + (y - sy) ** 2 <= r * r
+    sierp = {(x, y) for x in range(32) for y in range(32) if kolo(x, y, 14, 16, 12.3) and not kolo(x, y, 20, 12, 10.2)}
+    for x, y in sierp:
+        brzeg = any((x + i, y + j) not in sierp for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        d.point((x, y), fill=K if brzeg else Y)
+    for x, y, r in ((24, 7, 2), (28, 18, 1), (21, 14, 1)):
+        d.line([(x - r, y), (x + r, y)], fill=W)
+        d.line([(x, y - r), (x, y + r)], fill=W)
+    return im
+
+
+def clock():
+    im, d = _new()
+    d.ellipse([2, 2, 29, 29], fill=N, outline=K)
+    d.ellipse([5, 5, 26, 26], fill=W, outline=K)
+    for x, y in ((15, 7), (15, 23), (7, 15), (23, 15)):
+        d.rectangle([x, y, x + 1, y + 1], fill=N)
+    d.line([(16, 16), (16, 9)], fill=K, width=2)
+    d.line([(16, 16), (21, 19)], fill=K, width=2)
+    d.line([(16, 16), (11, 21)], fill=R)
+    return im
+
+
+def post():
+    """The planned post of DDDS: four microphones on arms, box, solar panel, tripod."""
+    im, d = _new()
+    ol, old = (176, 184, 96, 255), (140, 150, 74, 255)
+    d.line([(14, 21), (6, 30)], fill=(120, 126, 120, 255), width=2)
+    d.line([(17, 21), (25, 30)], fill=(120, 126, 120, 255), width=2)
+    d.rectangle([15, 3, 16, 30], fill=(120, 126, 120, 255))
+    d.rectangle([3, 9, 28, 10], fill=(150, 156, 150, 255))
+    for x in (4, 27):
+        d.rectangle([x - 2, 9, x + 2, 12], fill=ol, outline=K)
+        d.pieslice([x - 3, 3, x + 3, 11], 180, 360, fill=(196, 200, 196, 255), outline=K)
+    for x in (11, 20):
+        d.rectangle([x - 1, 9, x + 1, 11], fill=old)
+        d.pieslice([x - 2, 5, x + 2, 11], 180, 360, fill=(196, 200, 196, 255), outline=K)
+    d.line([(11, 2), (20, 2)], fill=K)
+    d.rectangle([10, 1, 12, 3], fill=G, outline=K)
+    d.rectangle([19, 1, 21, 3], fill=G, outline=K)
+    d.rectangle([10, 14, 20, 23], fill=ol, outline=K)
+    d.line([(12, 17), (18, 17)], fill=W)
+    d.point((18, 21), fill=(120, 255, 120, 255))
+    d.polygon([(22, 16), (29, 18), (27, 25), (20, 23)], fill=(70, 110, 190, 255), outline=(200, 210, 230, 255))
+    d.line([(24, 17), (23, 24)], fill=(120, 160, 220, 255))
+    return im
+
+
 ICONS2 = {f.__name__.rstrip("_"): f for f in (
+    post,
     folder, notepad, player, mail, globe, computer, info, joystick, skin, sun, ball, avr, house, texture, container, slides, lamp,
     tiles, glow, tesla, shear, flood, wave, motor, tree, plug, photos, power, bin_, window, user, warning, error, question,
-    disk, printer)}
+    disk, printer, humanoid, capybara, cup, moon, clock)}
 
 
 @lru_cache(None)

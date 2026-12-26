@@ -81,7 +81,9 @@ def mp4(shots: list[Image.Image], ms: list[int], path: Path, fps: int = 25) -> N
 
 def save_webp(shots: list[np.ndarray], name: str, ms: list[int], quality: int = 80) -> None:
     """Animated WebP in full colour, and mp4 when --films was given."""
-    ims = [Image.fromarray(s) for s in shots]
+    ims = []
+    while shots:  # frees the arrays on the way, the frames of the banner take 700 MB
+        ims.append(Image.fromarray(shots.pop(0)))
     path = OUT / f"{name}.webp"
     path.parent.mkdir(parents=True, exist_ok=True)
     more = {"quality": quality, "method": 4, "kmax": 40, "sharp_yuv": True}
@@ -131,13 +133,13 @@ def recorder(month: int, w: int, h: int, span: int = 84 * 12, top: float = 300.0
     for v in (0, 100, 200, 300):
         d.line([(0, py(v)), (W, py(v))], fill=LINES, width=k * 2)
         if v:
-            d.text((W - 4 * k, py(v) + 3 * k), str(v), font=small, fill=(150, 128, 88), anchor="ra")
+            d.text((6 * k, py(v) + 3 * k), str(v), font=small, fill=(150, 128, 88))
     first = (month - span) // 12
     for year in range(first, month // 12 + 6):
         if year % 10 == 0:
             x = float(px(year * 12))
             d.line([(x, head), (x, foot)], fill=LINES, width=k * (2 if year % 20 else 3))
-            if year % 20 == 0:
+            if year % 20 == 0 and 30 * k < x < W - 30 * k:
                 d.text((x, foot + 5 * k), str(year), font=small, fill=(110, 92, 60), anchor="ma")
     a, b = max(S.start, month - span - 12), month
     m = np.arange(a, b + 1)
@@ -173,7 +175,7 @@ def banner() -> None:
     name_window(
         base, ["The Sun since 1749,", "month by month,", "and what comes next."], facts, ["spots drawn from the data"]
     )
-    base.taskbar([("sun", "sunspots"), ("globe", "Sun"), ("chart", "recorder")], clock="", active=1)
+    tasks = [("sun", "sunspots"), ("globe", "Sun"), ("chart", "recorder")]
     months = np.arange(S.last, S.start, -14)[::-1]
     side = 188
     sun, shots = Sun(2 * side, turn=8), []
@@ -196,7 +198,7 @@ def banner() -> None:
         s.text(head.r - 8, head.y + 5, f"{v:.0f}", "h2", INK, anchor="ra")
         b = Box(c.x + 1, head.b, c.w - 2, c.b - head.b - 1)
         s.foto(b, recorder(int(m), b.w, b.h))
-        s.text(s.w - 10, s.h - 14, date(int(m)), "ui", anchor="rm")
+        s.taskbar(tasks, clock=str(m // 12), active=1)
         shots.append(s.gotowa())
     save_webp(shots, "banner", [100] * (len(shots) - 1) + [2500], quality=74)
 
@@ -290,7 +292,7 @@ def clock() -> None:
         n = int(number[e])
         name = f"cycle {n}" if n else "before cycle 1"
         shots.append(
-            framed(im, "One turn is 11.03 years", "clock", [date(int(months[e])), name, f"number {S.values[e]:.0f}"])
+            framed(im, "One turn is 11.03 years", "sun", [date(int(months[e])), name, f"number {S.values[e]:.0f}"])
         )
     save_webp(shots, "clock", [80] * (len(shots) - 1) + [3000], quality=80)
 
@@ -388,7 +390,7 @@ def errors() -> None:
             t, np.abs(test.errors[m]).mean(0), color=colour, ls=style, lw=2.6 if m == chosen else 1.7, label=TITLES[m]
         )
     a.set(
-        xlim=(0, 61), ylim=(0, 100), xlabel="months ahead", ylabel="mean absolute error", title="Test, cycles 19 to 25"
+        xlim=(0, 61), ylim=(0, 125), xlabel="months ahead", ylabel="mean absolute error", title="Test, cycles 19 to 25"
     )
     a.set_xticks(range(0, 61, 12))
     a.legend(fontsize=8, loc="upper left")
@@ -436,8 +438,12 @@ def rise() -> None:
         ends = np.array([min(x), max(x)])
         ax.plot(ends, start + slope * ends, color=GOLD, lw=2)
         ax.scatter(x, y, s=170, color=NAVY_HEX, zorder=3)
+        done: list[tuple[float, float]] = []
         for p, q, z in zip(x, y, names, strict=True):
-            ax.text(p, q, str(z["cycle"]), color="white", ha="center", va="center", fontsize=8, weight="bold", zorder=4)
+            twin = next((o for o in done if abs(o[0] - p) < 1 and abs(o[1] - q) < 5), None)
+            done.append((p, q))
+            place = {"color": "white", "ha": "center"} if twin is None else {"color": NAVY_HEX, "ha": "left"}
+            ax.text(p if twin is None else p + 1.4, q, str(z["cycle"]), va="center", fontsize=8, weight="bold", **place)
         r = k[key]
         ax.set(xlabel=label, ylim=(50, 310))
         ax.set_title(f"r = {r['r']:.2f}, 95% interval {r['low']:.2f} to {r['high']:.2f}")
