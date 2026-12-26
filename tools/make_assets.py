@@ -360,7 +360,7 @@ def rolling() -> None:
         ax.plot(t, line, color=RED_HEX, lw=2.4)
         ax.axvline(S.years[k - 1], color="#000000", lw=0.8)
         ax.set(xlim=(first, last), ylim=(0, 340), ylabel="smoothed sunspot number")
-        names = ["what really came", "80% band", "known on that day", "mean cycle", "autoregression"]
+        names = ["what really came", "80% band", "given to the method", "mean cycle", "autoregression"]
         handles = [ax.lines[0], ax.collections[0], ax.lines[1], ax.lines[2], ax.lines[3]]
         ax.legend(handles, names, ncols=5, loc="upper center", fontsize=8, columnspacing=1.0, handlelength=1.5)
         status = [
