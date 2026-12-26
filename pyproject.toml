@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Sunspot numbers since 1749: cycles, spectrum against red noise, and forecasts tested against simple ones"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
+license = "MIT AND CC-BY-NC-4.0"  # the code, and the data of SILSO inside the package
 license-files = ["LICENSE", "src/sunspots/data/NOTICE.md"]
 authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }]
 keywords = ["sunspots", "solar-cycle", "time-series", "forecasting", "spectral-analysis"]

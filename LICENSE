@@ -20,5 +20,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The files in src/sunspots/data and the data files, tables and figures in coursework come from WDC-SILSO or are
-derived from its series. They are under CC BY-NC 4.0, see src/sunspots/data/NOTICE.md.
+The licence above covers the code. The following come from the data of WDC-SILSO or are made from them. They are
+under CC BY-NC 4.0, see src/sunspots/data/NOTICE.md:
+
+- the files in src/sunspots/data,
+- the data files, tables and figures in coursework,
+- the pictures and films in docs/assets and in the releases,
+- results.json,
+- the output in notebooks.

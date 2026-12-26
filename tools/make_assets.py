@@ -158,7 +158,7 @@ def recorder(month: int, w: int, h: int, span: int = 84 * 12, top: float = 300.0
 
 
 def name_window(s: Screen, lines: list[str], facts, status) -> None:
-    """The window with the name, the same layout in all my repositories."""
+    """The window with the name, laid out as in the other repositories of this account."""
     c = s.window(10, 10, 262, 236, "sunspots", "sun", menu=["File", "View", "Help"], status=status)
     s.text(c.x + 10, c.y + 4, "Sunspots", "h1", NAVY)
     s.lines(c.x + 11, c.y + 4 + int(font("h1").size) + 12, lines, "lead", step=19)
