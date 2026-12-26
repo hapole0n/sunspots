@@ -1,10 +1,42 @@
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
-from sunspots import evaluate, models, statespace
+from sunspots import evaluate, experiments, models, statespace
+from sunspots.cycles import turning_points
 from sunspots.data import load, silso_cycles
 
-WAVES = [m for m in models.ALL if not m.startswith("state") and m not in ("persistence", "average")]
+RESULTS = json.loads((Path(__file__).resolve().parents[1] / "results.json").read_text(encoding="utf-8"))
+QUICK = [m for m in models.ALL if not m.startswith("state")]
+WAVES = [m for m in QUICK if m not in ("persistence", "average")]
+
+
+@pytest.fixture(scope="module")
+def measured():
+    """The whole test part, 269 starting months, without the two models that need a numerical search."""
+    return evaluate.run(load(), "test", {m: models.ALL[m] for m in QUICK})
+
+
+@pytest.mark.parametrize("name", QUICK)
+def test_code_still_gives_the_published_table(measured, name):
+    stored = RESULTS["forecasts"]["test"]["methods"][name]
+    assert measured.mae(name) == pytest.approx(stored["error"]["value"], abs=0.02)
+    again = {month: measured.mae(name, int(month)) for month in stored["by_month"]}
+    assert again == pytest.approx(stored["by_month"], abs=0.02)
+
+
+@pytest.mark.parametrize(("name", "skew"), [("state_space_1", 0.0), ("state_space_2", 1.5)])
+def test_state_space_follows_a_regular_wave(name, skew):
+    # the second wave makes the rise shorter than the fall, one wave alone is off by 16 there
+    k = 11 * 132 + 87  # on the way down: a wave that runs backwards would go up from here
+    angle = 2 * np.pi * np.arange(k + 60) / 132
+    x = (8 - 5 * np.cos(angle) - skew * np.sin(2 * angle)) ** 2
+    noise = np.random.default_rng(1749).normal(0, 2, k)
+    forecast = models.ALL[name](np.maximum(x[:k] + noise, 0), 60)
+    assert np.abs(forecast - x[k:]).mean() < 2
+    assert np.abs(x[k - 1] - x[k:]).mean() > 50  # "nothing changes" is far off here
 
 
 @pytest.mark.parametrize("name", WAVES)
@@ -61,6 +93,24 @@ def test_mean_cycle_against_a_plain_calculation():
     phase = k - 1 - m[-1]
     expected = np.mean([s.values[a + phase + 12] for a in m[:-1]])
     assert models.mean_cycle(s.values[:k], 12)[-1] == pytest.approx(expected)
+
+
+def test_minimum_is_used_only_when_it_is_certain():
+    x = load().values
+    certain = {t.position: t.confirmed for t in turning_points(x) if t.kind == "minimum"}
+    for position, confirmed in list(certain.items())[8:]:
+        assert models.minima(x[:confirmed])[-1] < position  # one month too early
+        assert models.minima(x[: confirmed + 1])[-1] == position
+        assert experiments.minima_at_once(x[: position + 1])[-1] == position
+
+
+def test_dates_of_silso_are_known_no_earlier():
+    x, start = load().values, load().start
+    table = [c.minimum - start for c in silso_cycles()]
+    certain = [t.confirmed for t in turning_points(x) if t.kind == "minimum"]
+    assert all(a <= b for a, b in zip(table, certain, strict=True))
+    assert experiments.minima_of_silso(x[: certain[22]]) == table[:22]
+    assert experiments.minima_of_silso(x[: certain[22] + 1]) == table[:23]
 
 
 def test_kalman_filter_against_the_joint_normal_density():

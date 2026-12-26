@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
 from pathlib import Path
 
 from . import __version__, evaluate, experiments, spectrum
@@ -80,7 +82,11 @@ def main(argv: list[str] | None = None) -> None:
     q.add_argument("--output", default="results.json")
     q.set_defaults(run=run_experiments)
     args = p.parse_args(argv)
-    args.run(args)
+    try:
+        args.run(args)
+        sys.stdout.flush()
+    except BrokenPipeError:  # the reader has enough, for example `sunspots cycles | head`
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 
 
 if __name__ == "__main__":
