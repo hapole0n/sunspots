@@ -14,6 +14,7 @@ from . import statespace
 from .cycles import turning_points
 
 Forecast = Callable[[np.ndarray, int], np.ndarray]
+Minima = Callable[[np.ndarray], list[int]]
 MEAN_CYCLE = 132  # months, used only while fewer than two minima are known
 
 
@@ -28,12 +29,13 @@ def average(past: np.ndarray, horizon: int) -> np.ndarray:
 
 
 def minima(past: np.ndarray) -> list[int]:
+    """Positions of the minima that are certain at the end of `past`."""
     return [t.position for t in turning_points(past) if t.kind == "minimum"]
 
 
-def last_cycle(past: np.ndarray, horizon: int) -> np.ndarray:
+def last_cycle(past: np.ndarray, horizon: int, find: Minima = minima) -> np.ndarray:
     """The previous cycle again, laid so that the minima agree."""
-    m = minima(past)
+    m = find(past)
     shift = m[-1] - m[-2] if len(m) > 1 else MEAN_CYCLE
     target = np.arange(len(past), len(past) + horizon) - shift
     while target[-1] >= len(past):
@@ -41,9 +43,9 @@ def last_cycle(past: np.ndarray, horizon: int) -> np.ndarray:
     return past[target]
 
 
-def _after_minima(past: np.ndarray, horizon: int) -> tuple[np.ndarray, int]:
+def _after_minima(past: np.ndarray, horizon: int, find: Minima = minima) -> tuple[np.ndarray, int]:
     """What followed each earlier minimum (rows, missing months are NaN) and the months since the last one."""
-    m = minima(past)
+    m = find(past)
     phase = len(past) - 1 - m[-1]
     rows = np.full((len(m) - 1, phase + horizon + 1), np.nan)
     for row, start in zip(rows, m[:-1], strict=True):
@@ -52,15 +54,15 @@ def _after_minima(past: np.ndarray, horizon: int) -> tuple[np.ndarray, int]:
     return rows, phase
 
 
-def mean_cycle(past: np.ndarray, horizon: int) -> np.ndarray:
+def mean_cycle(past: np.ndarray, horizon: int, find: Minima = minima) -> np.ndarray:
     """Mean of what followed the earlier minima at the same distance from the minimum."""
-    rows, phase = _after_minima(past, horizon)
+    rows, phase = _after_minima(past, horizon, find)
     return np.nanmean(rows[:, phase + 1 :], axis=0)
 
 
-def mcnish_lincoln(past: np.ndarray, horizon: int) -> np.ndarray:
+def mcnish_lincoln(past: np.ndarray, horizon: int, find: Minima = minima) -> np.ndarray:
     """Mean cycle plus the present departure from it, weakened by a regression over the earlier cycles (1949)."""
-    rows, phase = _after_minima(past, horizon)
+    rows, phase = _after_minima(past, horizon, find)
     mean = np.nanmean(rows, axis=0)
     away = rows - mean
     now = away[:, [phase]]

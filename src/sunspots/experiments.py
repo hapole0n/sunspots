@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from functools import partial
+
 import numpy as np
 
-from . import evaluate, spectrum
+from . import evaluate, models, spectrum
 from .cycles import correlation, describe, turning_points
 from .data import DOWNLOADED, SHA256, load, month_name, silso_cycles
-from .models import ALL, SIMPLE, _after_minima
+from .models import ALL, SIMPLE
 
 SHOWN = (6, 12, 24, 36, 48, 60)
 REFERENCE = "mean_cycle"
@@ -110,15 +112,40 @@ def periods() -> dict:
     }
 
 
-def _hindsight(past_and_all: np.ndarray, k: int, horizon: int, starts: np.ndarray) -> np.ndarray:
-    """Mean cycle that is told about a minimum in the month in which it happens."""
-    past = past_and_all[:k]
-    known = starts[starts < k]
-    rows = np.full((len(known) - 1, k - known[-1] + horizon), np.nan)
-    for row, a in zip(rows, known[:-1], strict=True):
-        part = past[a : a + len(row)]
-        row[: len(part)] = part
-    return np.nanmean(rows[:, k - known[-1] :], axis=0)
+def minima_at_once(past: np.ndarray) -> list[int]:
+    """Every minimum in the month in which it happens. Nobody can know that, it shows what the delay costs."""
+    s = load()
+    return [m for m in models.minima(s.values) if m < len(past)]
+
+
+def minima_of_silso(past: np.ndarray) -> list[int]:
+    """The dates of the table for those minima that the search is certain of by now."""
+    start = load().start
+    return [c.minimum - start for c in silso_cycles()][: len(models.minima(past))]
+
+
+def _months_ahead(part: evaluate.Part, name: str) -> int:
+    """Months from the first one on in which the interval of the difference to the mean cycle stays below zero."""
+    highs = (evaluate.interval(part, name, REFERENCE, slice(h, h + 1))["high"] for h in range(evaluate.HORIZON))
+    return next((h for h, v in enumerate(highs) if v >= 0), evaluate.HORIZON)
+
+
+def _with_dates_of_silso(dev: evaluate.Part, test: evaluate.Part, chosen: str) -> dict:
+    """The comparison again with the minima of the table. Three methods depend on them, the others do not."""
+    s = load()
+    names = ("last_cycle", "mean_cycle", "mcnish_lincoln")
+    methods = {m: partial(getattr(models, m), find=minima_of_silso) for m in names}
+    again = {}
+    for title, part in (("development", dev), ("test", test)):
+        new = evaluate.run(s, title, methods).errors
+        again[title] = evaluate.Part(part.origins, part.cycle, part.errors | new)
+    test = again["test"]
+    return {
+        "chosen_on_development": min((m for m in ALL if m not in SIMPLE), key=again["development"].mae),
+        "error": {m: r(test.mae(m)) for m in names},
+        "chosen_against_mean_cycle": {k: r(v) for k, v in evaluate.interval(test, chosen, REFERENCE).items()},
+        "months_with_shown_advantage": _months_ahead(test, chosen),
+    }
 
 
 def forecasts() -> dict:
@@ -153,21 +180,19 @@ def forecasts() -> dict:
     out["test"]["chosen_against_mean_cycle_by_month"] = {
         str(h): {k: r(v) for k, v in evaluate.interval(test, chosen, REFERENCE, slice(h - 1, h)).items()} for h in SHOWN
     }
-    highs = [evaluate.interval(test, chosen, REFERENCE, slice(h, h + 1))["high"] for h in range(evaluate.HORIZON)]
-    out["test"]["months_with_shown_advantage"] = next((h for h, v in enumerate(highs) if v >= 0), len(highs))
+    out["test"]["months_with_shown_advantage"] = _months_ahead(test, chosen)
+    out["test"]["chosen_against_mcnish_lincoln"] = {
+        k: r(v) for k, v in evaluate.interval(test, chosen, "mcnish_lincoln").items()
+    }
     share = evaluate.covered(test, chosen, limits)
     out["band"] = {
         "promised": 0.8,
         "covered_on_test": r(share.mean(), 3),
         "covered_by_month": {str(h): r(share[h - 1], 3) for h in SHOWN},
     }
-    starts = np.array([c.minimum for c in silso_cycles()]) - s.start
-    miss = []
-    for o in test.origins:
-        k = int(o) - s.start + 1
-        guess = _hindsight(s.values, k, evaluate.HORIZON, starts)
-        miss.append(np.abs(guess - s.values[k : k + evaluate.HORIZON]).mean())
-    out["test"]["mean_cycle_with_minima_known_at_once"] = r(np.mean(miss))
+    at_once = evaluate.run(s, "test", {REFERENCE: partial(models.mean_cycle, find=minima_at_once)})
+    out["test"]["mean_cycle_with_minima_known_at_once"] = r(at_once.mae(REFERENCE))
+    out["test"]["with_dates_of_silso"] = _with_dates_of_silso(dev, test, chosen)
     out["now"] = now(chosen, np.quantile(-np.vstack([dev.errors[chosen], test.errors[chosen]]), [0.1, 0.9], axis=0))
     return out
 
@@ -181,7 +206,7 @@ def now(chosen: str, limits: np.ndarray) -> dict:
     low = int(line.argmin())
     return {
         "from": month_name(s.last),
-        "months_since_minimum": _after_minima(s.values, 1)[1],
+        "months_since_minimum": len(s) - 1 - models.minima(s.values)[-1],
         "month": months,
         "forecast": [r(v, 1) for v in line],
         "low": [r(max(v, 0), 1) for v in line + limits[0]],
