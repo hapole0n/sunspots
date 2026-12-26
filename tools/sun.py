@@ -56,7 +56,9 @@ class Sun:
         grain = np.fft.irfft2(np.fft.rfft2(noise) * np.exp(-((f - 0.11) ** 2) / 0.0025), (n, n))
         light = (0.42 + 0.58 * self.z) * (1 + 0.022 * grain / grain.std())
         ramp = np.stack([255 * light**0.35, 214 * light**0.95, 92 * light**1.7], -1)
-        glow = np.exp(-np.clip(np.sqrt(d2) - 1, 0, None) * 14)[..., None] * np.array([110.0, 52.0, 10.0])
+        out = np.clip(np.sqrt(d2) - 1, 0, None)
+        fade = np.exp(-14 * out) * np.clip(1 - out / 0.08, 0, 1)  # dark again before the edge of the picture
+        glow = fade[..., None] * np.array([110.0, 52.0, 10.0])
         self.bare = np.clip(ramp, 0, 255)
         self.sky = SKY + glow
 

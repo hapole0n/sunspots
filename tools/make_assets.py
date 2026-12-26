@@ -213,9 +213,10 @@ def three_suns() -> None:
         s = Ostry(3 * w + 4 * 10, 360)
         for i, n in enumerate(chosen):
             c0 = CYCLES[n - 1]
-            m = min(c0.minimum + t, S.last)
+            last = STARTS[n] - 1 if n < len(STARTS) else S.last
+            m = min(c0.minimum + t, last)
             v = S.at(m)
-            running = c0.minimum + t <= S.last
+            running = c0.minimum + t <= last
             end = STARTS[n] - c0.minimum if n < 25 else 132
             disc = Image.fromarray(suns[i].frame(v, min(t, m - c0.minimum) / end))
             x = 10 + i * (w + 10)

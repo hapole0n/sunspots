@@ -16,7 +16,7 @@ Tested on 269 starting months from 1954 to 2021, the forecast is off by **24.6 o
 33.2, repeating the last cycle by 42.9. The advantage is large in the first two years and cannot be shown beyond 31 months.
 
 *The Sun in the film is a drawing. It has as many groups and spots as the number of that month requires, ten for a group and one
-for a spot. Their places are random, only the latitude follows the usual pattern of a cycle.*
+for a spot, and below 11 none. Their places are random, only the latitude follows the usual pattern of a cycle.*
 
 ![Three drawn Suns at the same distance from the minimum: cycle 6, the weakest, cycle 19, the strongest, and cycle 25](docs/assets/three_suns.webp)
 

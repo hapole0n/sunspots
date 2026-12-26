@@ -16,8 +16,8 @@ W teście prognoza startuje z 269 miesięcy od 1954 do 2021 roku i myli się **�
 o 33,2, a powtórzenie ostatniego cyklu o 42,9. Przewaga jest duża w pierwszych dwóch latach, a po 31 miesiącach nie da się jej
 już wykazać.
 
-*Słońce w filmie jest rysunkiem. Ma tyle grup i plam, ile wynika z liczby dla danego miesiąca: dziesięć za grupę i jeden za plamę.
-Położenie plam jest losowe, tylko szerokość na tarczy zmienia się tak, jak zwykle w cyklu.*
+*Słońce w filmie jest rysunkiem. Ma tyle grup i plam, ile wynika z liczby dla danego miesiąca: dziesięć za grupę i jeden za plamę,
+a poniżej 11 żadnej. Położenie plam jest losowe, tylko szerokość na tarczy zmienia się tak, jak zwykle w cyklu.*
 
 ![Trzy narysowane Słońca w tej samej odległości od minimum: cykl 6, najsłabszy, cykl 19, najsilniejszy, i cykl 25](docs/assets/three_suns.webp)
 
