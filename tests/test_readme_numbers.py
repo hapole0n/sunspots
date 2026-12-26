@@ -42,7 +42,12 @@ def test_other_numbers(name):
     chosen = f["test"]["methods"][f["chosen_on_development"]]
     two = f["test"]["chosen_against_mean_cycle_by_month"]["24"]
     now, months = f["now"], c["months_until_certain"]
+    silso = f["test"]["with_dates_of_silso"]
     wanted = [
+        *(one(v) for v in f["test"]["chosen_against_mcnish_lincoln"].values()),
+        *(one(v) for v in silso["chosen_against_mean_cycle"].values()),
+        *(one(silso["error"][m]) for m in ("mean_cycle", "mcnish_lincoln")),
+        str(silso["months_with_shown_advantage"]),
         *(one(v) for v in chosen["against_mean_cycle"].values()),
         *(one(v) for v in two.values()),
         str(f["test"]["months_with_shown_advantage"]),
@@ -77,9 +82,23 @@ def test_other_numbers(name):
     assert [w for w in wanted if not re.search(rf"(?<![\d.]){re.escape(w)}(?!\d)", t)] == []
 
 
+@pytest.mark.parametrize(("name", "words"), [("README.md", "seven cycles"), ("README.pl.md", "siedem cykli")])
+def test_first_screen_names_the_strongest_rival(name, words):
+    """The paragraph with the main number: the simple rules, the method that is as good, and how small the test is."""
+    test = RESULTS["forecasts"]["test"]
+    main = next(part for part in text(name).split("\n\n") if one(test["methods"][DEFAULT]["error"]["value"]) in part)
+    assert "1949" in main and words in " ".join(main.split())
+    assert str(test["origins"]) in main and len(test["cycles"]) == 7
+    for rival in ("mcnish_lincoln", "mean_cycle", "last_cycle"):
+        assert one(test["methods"][rival]["error"]["value"]) in main
+
+
 def test_method_was_chosen_without_the_test():
     f = RESULTS["forecasts"]
     dev = {m: v["error"]["value"] for m, v in f["development"]["methods"].items()}
     assert min(dev, key=dev.get) == f["chosen_on_development"] == DEFAULT
     assert sum(v < 0 for v in f["test"]["chosen_against_mean_cycle_by_cycle"].values()) == 6
     assert f["test"]["chosen_against_mean_cycle_by_cycle"]["20"] > 0
+    # the dates of SILSO do not change the choice, nor the sign of the advantage
+    assert f["test"]["with_dates_of_silso"]["chosen_on_development"] == DEFAULT
+    assert f["test"]["with_dates_of_silso"]["chosen_against_mean_cycle"]["high"] < 0

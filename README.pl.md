@@ -12,9 +12,10 @@
 Miesięczna liczba plam słonecznych z ośrodka SILSO w Brukseli sięga 1749 roku. Rośnie i maleje mniej więcej co jedenaście lat.
 To repozytorium znajduje w niej 25 cykli, sprawdza, które okresy są prawdziwe, i prognozuje następne pięć lat.
 
-W teście prognoza startuje z 269 miesięcy od 1954 do 2021 roku i myli się **średnio o 24,6**. Powtórzenie średniego cyklu myli się
-o 33,2, a powtórzenie ostatniego cyklu o 42,9. Przewaga jest duża w pierwszych dwóch latach, a po 31 miesiącach nie da się jej
-już wykazać.
+W teście prognoza myli się **średnio o 24,6**. Startuje z 269 miesięcy od 1954 do 2021 roku, a te prognozy zachodzą na siebie
+i obejmują tylko siedem cykli. Metoda z 1949 roku (McNish i Lincoln) jest równie dobra: 24,8. Powtórzenie średniego cyklu myli się
+o 33,2, a powtórzenie ostatniego cyklu o 42,9. Przewaga nad średnim cyklem jest duża w pierwszych dwóch latach, a po 31
+miesiącach nie da się jej już wykazać.
 
 *Słońce w filmie jest rysunkiem. Ma tyle grup i plam, ile wynika z liczby dla danego miesiąca: dziesięć za grupę i jeden za plamę,
 a poniżej 11 żadnej. Położenie plam jest losowe, tylko szerokość na tarczy zmienia się tak, jak zwykle w cyklu.*
@@ -27,8 +28,9 @@ a poniżej 11 żadnej. Położenie plam jest losowe, tylko szerokość na tarczy
 
 *Czerwona linia to prognoza z danych do czarnej kreski, szara pokazuje, co było potem. Film pokazuje też nietrafione prognozy.*
 
-Porównałem sześć metod z czterema prostymi regułami. Co trzeci miesiąc metoda dostaje szereg do tego miesiąca i podaje następne 60
-miesięcy. Metodę wybrałem na miesiącach startu od 1850 do 1949 roku (cykle od 9 do 18). Test obejmuje cykle od 19 do 25.
+Porównanie obejmuje sześć metod i cztery proste reguły. Co trzeci miesiąc metoda dostaje szereg do tego miesiąca i podaje następne
+60 miesięcy. O wyborze metody zdecydowały miesiące startu od 1850 do 1949 roku (cykle od 9 do 18), a test obejmuje cykle od 19
+do 25.
 
 | Metoda | Przed 1954, 397 startów | Test, 269 startów | 1 rok | 2 lata | 3 lata | 5 lat |
 |---|---|---|---|---|---|---|
@@ -51,7 +53,8 @@ testu.*
 - Wybrana metoda jest lepsza od średniego cyklu o 8,6, z przedziałem 95% od 2,6 do 13,5. Wygrywa w sześciu z siedmiu cykli,
   przegrywa w cyklu 20.
 - Na dwa lata naprzód nadal jest lepsza, o 7,3 (przedział od 1,4 do 13,6). Od 32. miesiąca przedział zawiera zero.
-- Przepis z 1949 roku daje to samo: 24,8. Nie twierdzę, że moja metoda jest od niego lepsza.
+- Metoda z 1949 roku jest równie dobra. Błąd wybranej metody minus jej błąd to -0,2, przedział od -3,0 do 3,2, więc test nie
+  rozstrzyga, która z nich jest lepsza.
 - Oba modele w przestrzeni stanów wyprzedzały średni cykl o około 3 przed 1954 rokiem. W teście są za nim.
 - Przedział 80% pochodzi z błędów sprzed 1954 roku. W teście objął prawdziwą wartość w 79,1% przypadków.
 
@@ -70,7 +73,7 @@ Dwie rzeczy sprawiają, że takie prognozy wyglądają lepiej, niż są.
    wartość ma więc zawsze pół roku, a "12 miesięcy naprzód" to około sześciu miesięcy od dziś.
 2. **Minimum widać dopiero po fakcie.** Program uznaje minimum wtedy, gdy krzywa dostatecznie wzrośnie, a to trwa od 3 do 23
    miesięcy. Przy maksimum trwa to od 8 do 37. Każda prognoza dostaje tylko te minima, które były pewne w miesiącu startu. Gdy
-   średni cykl dowiaduje się o minimum od razu, jego błąd spada z 33,2 do 31,0, ale to byłoby oszustwo.
+   średni cykl dowiaduje się o każdym minimum od razu, jego błąd spada z 33,2 do 31,8, ale to byłoby oszustwo.
 
 Jeden z testów podmienia przyszłość szeregu i sprawdza, że żadna prognoza się nie zmienia. Drugi ucina szereg w 31 miejscach
 i sprawdza, że program znajduje dokładnie to, co było do tej pory pewne.
@@ -79,8 +82,8 @@ i sprawdza, że program znajduje dokładnie to, co było do tej pory pewne.
 
 ![Periodogram, gdy szereg rośnie z 31 do 277 lat, a szczyt w pobliżu 11 lat robi się ostry](docs/assets/spectrum.webp)
 
-Same powolne zmiany losowe, czyli szum czerwony, też rysują fale. Zasymulowałem 4000 takich szeregów z pamięcią prawdziwego szeregu
-i porównałem najwyższe szczyty. Szczyt się wyróżnia, gdy jest 8,6 razy wyższy od spodziewanego szumu.
+Same powolne zmiany losowe, czyli szum czerwony, też rysują fale. Program symuluje 4000 takich szeregów z pamięcią prawdziwego
+szeregu i sprawdza, jak wysokie szczyty daje sam przypadek. Szczyt się wyróżnia, gdy jest 8,6 razy wyższy od spodziewanego szumu.
 
 | Okres | Ile razy ponad szum | Szansa w szumie czerwonym |
 |---|---|---|
@@ -100,22 +103,24 @@ szczytu. Ten test jej nie potwierdza. W danych mieszczą się niecałe trzy taki
 ![Wysokość cykli w zależności od czasu wznoszenia i od długości poprzedniego cyklu](docs/assets/rise.png)
 
 Silne cykle rosną szybko, co jest znane jako efekt Waldmeiera: r = -0,74 dla 25 cykli, przedział 95% od -0,87 do -0,56. Po długim
-cyklu zwykle przychodzi słabszy: r = -0,69, przedział od -0,86 do -0,42. Sprawdziłem pięć takich par. W trzeciej niskie minimum
+cyklu zwykle przychodzi słabszy: r = -0,69, przedział od -0,86 do -0,42. Takich par sprawdzono pięć. W trzeciej niskie minimum
 poprzedza niskie maksimum (r = 0,55), a dwóch pozostałych nie da się odróżnić od przypadku: długość i własna wysokość, wysokość
 i następna wysokość.
 
 ## Co poszło nie tak i co zmieniłem
 
-| Co było źle | Jak to wyszło | Co zrobiłem |
+| Co było źle | Jak to wyszło | Zmiana |
 |---|---|---|
-| W listopadzie wypisałem szczyty periodogramu bez testu, a druga w kolejności była fala 97,5 roku. | jest 1,3 raza ponad szumem czerwonym, potrzeba 8,6 | symulacja szumu czerwonego, jedna wartość p dla całego zakresu |
-| Granice na pierwszym wykresie autokorelacji (0,034) są dla miesięcy niezależnych. | wartości to średnie z 13 miesięcy, sąsiednie mają 12 wspólnych | test bierze jedną wartość na rok |
+| Analiza z listopada podaje szczyty periodogramu bez testu, a druga w kolejności jest fala 97,5 roku. | jest 1,3 raza ponad szumem czerwonym, potrzeba 8,6 | symulacja szumu czerwonego, jedna wartość p dla całego zakresu |
+| Granice na wykresie autokorelacji z listopada (0,034) są dla miesięcy niezależnych. | wartości to średnie z 13 miesięcy, sąsiednie mają 12 wspólnych | test bierze jedną wartość na rok |
 | Pierwsza wersja programu umieściła minimum z 1810 roku w grudniu, a SILSO w lipcu. | dziesięć miesięcy z rzędu nie ma ani jednej plamy | liczy się środek równych miesięcy |
-| Skrypty z zajęć potrzebują zapisanej strony internetowej z tabelą cykli. | po sklonowaniu nie działały | tabela jest małym plikiem, a program sprawdza sumę kontrolną szeregu |
+| Skrypty z listopada potrzebują zapisanej strony internetowej z tabelą cykli. | po sklonowaniu nie działały | tabela jest małym plikiem, a program sprawdza sumę kontrolną szeregu |
+| Wpływ opóźnienia był najpierw policzony z dwoma różnymi zestawami minimów: 31,0 zamiast 31,8. | powtórzenie testu z jednym zestawem dało inną liczbę | te same minima po obu stronach, a daty SILSO jako osobne sprawdzenie |
+| Testy nie zauważały zepsutych modeli: połowy poprawki w metodzie z 1949 roku albo nauki bez 300 miesięcy. | modele zepsute celowo | testy liczą od nowa osiem metod dla wszystkich 269 miesięcy startu i porównują je z `results.json` |
 
 Po tych zmianach wszystkie 25 maksimów i 22 z 25 minimów zgadzają się z tabelą SILSO co do miesiąca. W trzech pozostałych kilka
 miesięcy ma tę samą najniższą wartość, a SILSO wybiera inny z nich, najwyżej o trzy miesiące dalej. SILSO zrobiło tabelę z tego
-samego szeregu, więc to porównanie sprawdza mój program i nie mówi nic nowego o Słońcu.
+samego szeregu, więc to porównanie sprawdza program i nie mówi nic nowego o Słońcu.
 
 ## Jak uruchomić
 
@@ -140,7 +145,7 @@ rozmiarze są w [wydaniu](https://github.com/hapole0n/sunspots/releases/tag/v1.0
 | Folder | Zawartość |
 |---|---|
 | `src/sunspots/` | dane z sumą kontrolną, szukanie cykli, widmo, prognozy, ocena, wiersz poleceń |
-| `tests/` | daty znanych cykli, brak zaglądania w przyszłość, filtry porównane z definicją, liczby z tej strony |
+| `tests/` | daty znanych cykli, brak zaglądania w przyszłość, tabela z testu policzona od nowa, liczby z tej strony |
 | `tools/` | obrazy i filmy, narysowane Słońce jest w `sun.py` |
 | `coursework/` | skrypty, tabele i wykresy z listopada |
 
@@ -148,6 +153,9 @@ rozmiarze są w [wydaniu](https://github.com/hapole0n/sunspots/releases/tag/v1.0
 
 - Jest tu tylko szereg wygładzony. Z niewygładzonymi liczbami miesięcznymi prognoza mogłaby startować pół roku później.
 - Siedem cykli w teście to mało. Przedziały powstały z losowania całych cykli i są przybliżone.
+- Wynik średniego cyklu zależy od jednej daty. W 1996 roku najniższa wartość wypada w maju i w sierpniu: program bierze maj, a SILSO
+  sierpień. Z datami SILSO średni cykl myli się o 32,3, a metoda z 1949 roku o 24,1. Przewaga wybranej metody nad średnim cyklem
+  wynosi wtedy 7,7 (przedział od 1,9 do 12,9) i da się ją wykazać przez 29 miesięcy.
 - Dane kończą się na pliku z 5 listopada 2026. Cztery ostatnie wartości były wtedy jeszcze tymczasowe.
 - Przed 1818 rokiem SILSO nie podaje liczby obserwacji, a wczesne wartości są mniej pewne. Tutaj wszystkie lata liczą się tak samo.
 - Prognoza korzysta tylko z samego szeregu. Pola magnetycznego przy biegunach Słońca, którego inni używają do prognozy następnego
@@ -158,7 +166,9 @@ Pomysły na później: niewygładzone liczby miesięczne, średnia dwóch najlep
 ## O projekcie
 
 Wielowymiarowa analiza danych, studia magisterskie, Politechnika Lubelska, jesień 2026. Pliki w `coursework/` trafiły do gita
-w grudniu 2026, a każdy commit ma datę swojego pliku. Wszystko inne ma datę dnia, w którym powstało. Oddanego sprawozdania tu nie ma.
+w grudniu 2026, a każdy commit ma datę swojego pliku. Wszystko inne ma datę dnia, w którym powstało. Z dwóch skryptów
+w `report_sun`, `01_dane.py` i `wspolne.py`, usunięto po jednej notatce, dlatego mają datę z grudnia. Oddanego sprawozdania tu
+nie ma.
 
 Dane: WDC-SILSO, Royal Observatory of Belgium, Brussels, [doi.org/10.24414/qnza-ac80](https://doi.org/10.24414/qnza-ac80),
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Danych ani zrobionych z nich tabel i obrazów nie wolno używać

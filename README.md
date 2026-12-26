@@ -12,8 +12,9 @@
 The monthly sunspot number of the SILSO centre in Brussels goes back to 1749, and it rises and falls about every eleven years.
 This repository finds the 25 cycles in the series, asks which periods in it are real, and forecasts the next five years.
 
-Tested on 269 starting months from 1954 to 2021, the forecast is off by **24.6 on average**. Repeating the mean cycle is off by
-33.2, repeating the last cycle by 42.9. The advantage is large in the first two years and cannot be shown beyond 31 months.
+Tested on 269 overlapping starting months in seven cycles, 1954 to 2021, the forecast is off by **24.6 on average**. A method from
+1949 (McNish-Lincoln) does equally well, 24.8. Repeating the mean cycle is off by 33.2, repeating the last cycle by 42.9. The
+advantage over the mean cycle is large in the first two years and cannot be shown beyond 31 months.
 
 *The Sun in the film is a drawing. It has as many groups and spots as the number of that month requires, ten for a group and one
 for a spot, and below 11 none. Their places are random, only the latitude follows the usual pattern of a cycle.*
@@ -26,7 +27,7 @@ for a spot, and below 11 none. Their places are random, only the latitude follow
 
 *Red is the forecast made with the data up to the black line, grey is what came. The misses are in the film too.*
 
-I compared six methods with four simple rules. For every third month the method gets the series up to that month and forecasts
+Six methods are compared with four simple rules. For every third month the method gets the series up to that month and forecasts
 the next 60 months. The method was chosen on starting months from 1850 to 1949 (cycles 9 to 18). The test uses cycles 19 to 25.
 
 | Method | Before 1954, 397 starts | Test, 269 starts | 1 year | 2 years | 3 years | 5 years |
@@ -50,7 +51,8 @@ to the test.*
 - The chosen method beats the mean cycle by 8.6, with a 95% interval from 2.6 to 13.5. It is better in six of the seven cycles
   and worse in cycle 20.
 - Two years ahead it is still better, by 7.3 (interval 1.4 to 13.6). From month 32 on the interval contains zero.
-- A recipe from 1949 does equally well: 24.8. I would not claim that mine is better.
+- The method from 1949 does equally well. The error of the chosen method minus its error is -0.2, interval -3.0 to 3.2, so the
+  test does not say which of the two is better.
 - The two state space models were ahead of the mean cycle by about 3 before 1954. In the test they are behind it.
 - The 80% band comes from the errors before 1954. In the test it contained the truth in 79.1% of the cases.
 
@@ -67,9 +69,9 @@ Two things make such forecasts look better than they are.
 
 1. **The series is smoothed over 13 months.** The value of April 2026 needs the counts up to October 2026. So the last known value
    is always half a year old, and "12 months ahead" means about six months from today.
-2. **A minimum is visible only afterwards.** My search calls it a minimum when the curve has risen far enough, which takes 3 to 23
+2. **A minimum is visible only afterwards.** The search calls it a minimum when the curve has risen far enough, which takes 3 to 23
    months. A maximum takes 8 to 37. Every forecast gets only the minima that were certain in its starting month. If the mean cycle
-   is told about each minimum in the month it happens, its error falls from 33.2 to 31.0, and that would be cheating.
+   is told about each minimum in the month it happens, its error falls from 33.2 to 31.8, and that would be cheating.
 
 A test changes the future of the series and checks that no forecast moves. Another one cuts the series at 31 places and checks
 that the search finds exactly what it had found by then.
@@ -78,8 +80,8 @@ that the search finds exactly what it had found by then.
 
 ![The periodogram while the series grows from 31 to 277 years, the peak near 11 years becomes sharp](docs/assets/spectrum.webp)
 
-Slow random changes alone, called red noise, also draw waves. I simulated 4000 such series with the memory of the real one and
-compared the highest peaks. To stand out, a peak has to be 8.6 times above the expected noise.
+Slow random changes alone, called red noise, also draw waves. The program simulates 4000 such series with the memory of the real
+one and looks how high their peaks get by chance. To stand out, a peak has to be 8.6 times above the expected noise.
 
 | Period | Times the noise | Chance in red noise |
 |---|---|---|
@@ -99,21 +101,23 @@ the highest peak. This test does not support it. With less than three such waves
 ![Height of the cycles against the time of rise and against the length of the cycle before](docs/assets/rise.png)
 
 Strong cycles rise quickly, which is known as the Waldmeier effect: r = -0.74 for 25 cycles, 95% interval -0.87 to -0.56. After a
-long cycle a weaker one tends to follow: r = -0.69, interval -0.86 to -0.42. I looked at five such pairs. The other three are a low
+long cycle a weaker one tends to follow: r = -0.69, interval -0.86 to -0.42. Five such pairs were tested. The other three are a low
 minimum before a low maximum (r = 0.55), and two that cannot be told from chance: length and own height, height and next height.
 
 ## What went wrong and what I changed
 
-| What was wrong | How it showed | What I did |
+| What was wrong | How it showed | Change |
 |---|---|---|
-| In November I listed the peaks of the periodogram without a test, a wave of 97.5 years was the second highest. | it is 1.3 times the red noise, 8.6 is needed | simulated red noise, one p value for the whole range |
-| The limits in my first autocorrelation plot (0.034) are made for independent months. | the values are 13-month means, neighbours share 12 of 13 months | the test uses one value a year |
-| My first search placed the minimum of 1810 in December, SILSO has July. | ten months in a row have no spots at all | the middle of equal months counts |
-| The coursework needs a saved web page for the table of cycles. | a clone could not run it | the table is a small file, the package checks the series by its checksum |
+| The analysis of November lists the peaks of the periodogram without a test, a wave of 97.5 years is the second highest. | it is 1.3 times the red noise, 8.6 is needed | simulated red noise, one p value for the whole range |
+| The limits in the autocorrelation plot of November (0.034) are made for independent months. | the values are 13-month means, neighbours share 12 of 13 months | the test uses one value a year |
+| The first version of the search placed the minimum of 1810 in December, SILSO has July. | ten months in a row have no spots at all | the middle of equal months counts |
+| The scripts of November need a saved web page for the table of cycles. | a clone could not run them | the table is a small file, the package checks the series by its checksum |
+| The effect of the delay was first measured with two different sets of minima, 31.0 instead of 31.8. | the test repeated with one set gave another number | the same minima on both sides, the dates of SILSO as a separate check |
+| The tests did not notice broken models: half the correction of 1949, or 300 months less to learn from. | models broken on purpose | the tests run eight methods again from all 269 starting months and compare them with `results.json` |
 
 After that all 25 maxima and 22 of 25 minima agree with the table of SILSO to the month. In the other three several months share
 the lowest value, and SILSO takes another one of them, at most three months away. SILSO made its table from the same series, so
-this checks my program and discovers nothing about the Sun.
+this checks the program and discovers nothing about the Sun.
 
 ## How to run it
 
@@ -138,7 +142,7 @@ size are in the [release](https://github.com/hapole0n/sunspots/releases/tag/v1.0
 | Folder | Content |
 |---|---|
 | `src/sunspots/` | data with checksum, search for cycles, spectrum, forecasts, evaluation, command line |
-| `tests/` | dates of known cycles, no look ahead, filters against their definitions, numbers of this page |
+| `tests/` | dates of known cycles, no look ahead, the table of the test from the code, numbers of this page |
 | `tools/` | pictures and films, the drawn Sun is in `sun.py` |
 | `coursework/` | scripts, tables and figures of November (Polish) |
 
@@ -146,6 +150,9 @@ size are in the [release](https://github.com/hapole0n/sunspots/releases/tag/v1.0
 
 - Only the smoothed series is here. The forecasts would start half a year later with the unsmoothed monthly numbers.
 - Seven cycles in the test are few. The intervals are drawn over whole cycles and are rough.
+- The result of the mean cycle depends on one date. In 1996 the lowest value occurs in May and in August, the search takes May and
+  SILSO takes August. With the dates of SILSO the mean cycle is off by 32.3 and the method from 1949 by 24.1. The advantage of the
+  chosen method over the mean cycle is then 7.7 (interval 1.9 to 12.9) and can be shown for 29 months.
 - The data end in the file of 5 November 2026. The last four values were still provisional.
 - Before 1818 SILSO gives no number of observations, and the early values are less certain. All years count equally here.
 - Only the series itself is used. The magnetic field at the poles of the Sun, which others use for the next cycle, is not.
@@ -156,7 +163,8 @@ Ideas for later: unsmoothed monthly numbers, a mean of the two best methods chos
 
 Multivariate Data Analysis (Wielowymiarowa analiza danych), master's degree, Lublin University of Technology, autumn 2026. The
 files in `coursework/` were put into git in December 2026, each commit carries the date of its file. Everything else carries the
-day on which it was written. The handed-in report itself is not here.
+day on which it was written. One note was removed from each of two scripts of `report_sun`, `01_dane.py` and `wspolne.py`, so these
+two carry the date of December. The handed-in report itself is not here.
 
 Data: WDC-SILSO, Royal Observatory of Belgium, Brussels, [doi.org/10.24414/qnza-ac80](https://doi.org/10.24414/qnza-ac80),
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The data, and the tables and pictures made from them, are not for

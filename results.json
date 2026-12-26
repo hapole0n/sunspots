@@ -862,7 +862,26 @@
     }
    },
    "months_with_shown_advantage": 31,
-   "mean_cycle_with_minima_known_at_once": 30.95
+   "chosen_against_mcnish_lincoln": {
+    "value": -0.16,
+    "low": -3.0,
+    "high": 3.21
+   },
+   "mean_cycle_with_minima_known_at_once": 31.82,
+   "with_dates_of_silso": {
+    "chosen_on_development": "autoregression_132",
+    "error": {
+     "last_cycle": 41.24,
+     "mean_cycle": 32.29,
+     "mcnish_lincoln": 24.13
+    },
+    "chosen_against_mean_cycle": {
+     "value": -7.69,
+     "low": -12.93,
+     "high": -1.87
+    },
+    "months_with_shown_advantage": 29
+   }
   },
   "band": {
    "promised": 0.8,
