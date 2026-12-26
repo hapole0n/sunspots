@@ -30,10 +30,10 @@ def test_table_of_methods(name):
     rows = [r[1:] for r in rows if len(r) == 7 and re.fullmatch(r"\d+\.\d", r[1])]
     dev, test = (RESULTS["forecasts"][p]["methods"] for p in ("development", "test"))
     expected = [
-        [one(dev[m]["error"]["value"]), one(test[m]["error"]["value"])] + [one(test[m]["by_month"][h]) for h in MONTHS]
-        for m in ALL
+        [dev[m]["error"]["value"], test[m]["error"]["value"], *(test[m]["by_month"][h] for h in MONTHS)] for m in ALL
     ]
-    assert rows == expected
+    # the page rounds the measured value, results.json has it rounded to two digits already
+    assert [[float(v) for v in row] for row in rows] == [pytest.approx(row, abs=0.0551) for row in expected]
 
 
 @pytest.mark.parametrize("name", ["README.md", "README.pl.md"])

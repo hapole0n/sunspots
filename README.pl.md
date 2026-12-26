@@ -33,12 +33,12 @@ miesięcy. Metodę wybrałem na miesiącach startu od 1850 do 1949 roku (cykle o
 | Metoda | Przed 1954, 397 startów | Test, 269 startów | 1 rok | 2 lata | 3 lata | 5 lat |
 |---|---|---|---|---|---|---|
 | Nic się nie zmienia | 57,0 | 69,2 | 33,3 | 61,9 | 86,3 | 109,1 |
-| Średnia wszystkich miesięcy do tej pory | 48,4 | 58,9 | 60,3 | 60,3 | 59,2 | 54,7 |
-| Jeszcze raz ostatni cykl | 31,3 | 42,9 | 41,4 | 43,2 | 45,1 | 43,4 |
+| Średnia wszystkich miesięcy do tej pory | 48,4 | 58,9 | 60,3 | 60,3 | 59,2 | 54,6 |
+| Jeszcze raz ostatni cykl | 31,3 | 42,9 | 41,3 | 43,2 | 45,1 | 43,4 |
 | Średni cykl | 30,9 | 33,2 | 32,8 | 34,5 | 34,4 | 31,8 |
-| Średni cykl z poprawką (McNish i Lincoln, 1949) | 25,4 | 24,8 | 16,7 | 25,5 | 30,4 | 32,0 |
+| Średni cykl z poprawką (McNish i Lincoln, 1949) | 25,4 | 24,8 | 16,7 | 25,5 | 30,3 | 32,0 |
 | Autoregresja, 2 lata pamięci | 28,0 | 30,6 | 19,2 | 31,3 | 38,7 | 40,2 |
-| Autoregresja, 5 lat | 26,1 | 27,3 | 19,2 | 31,3 | 34,7 | 30,3 |
+| Autoregresja, 5 lat | 26,1 | 27,3 | 19,2 | 31,3 | 34,7 | 30,2 |
 | **Autoregresja, 11 lat (wybrana)** | **24,4** | **24,6** | 18,1 | 27,3 | 29,9 | 29,4 |
 | Model w przestrzeni stanów, jedna fala | 27,6 | 33,7 | 19,3 | 32,3 | 43,0 | 45,0 |
 | Model w przestrzeni stanów, dwie fale | 27,8 | 35,6 | 20,2 | 35,7 | 47,2 | 43,3 |

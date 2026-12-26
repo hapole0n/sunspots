@@ -32,12 +32,12 @@ the next 60 months. The method was chosen on starting months from 1850 to 1949 (
 | Method | Before 1954, 397 starts | Test, 269 starts | 1 year | 2 years | 3 years | 5 years |
 |---|---|---|---|---|---|---|
 | Nothing changes | 57.0 | 69.2 | 33.3 | 61.9 | 86.3 | 109.1 |
-| Mean of all months so far | 48.4 | 58.9 | 60.3 | 60.3 | 59.2 | 54.7 |
-| Last cycle again | 31.3 | 42.9 | 41.4 | 43.2 | 45.1 | 43.4 |
+| Mean of all months so far | 48.4 | 58.9 | 60.3 | 60.3 | 59.2 | 54.6 |
+| Last cycle again | 31.3 | 42.9 | 41.3 | 43.2 | 45.1 | 43.4 |
 | Mean cycle | 30.9 | 33.2 | 32.8 | 34.5 | 34.4 | 31.8 |
-| Mean cycle, corrected (McNish-Lincoln, 1949) | 25.4 | 24.8 | 16.7 | 25.5 | 30.4 | 32.0 |
+| Mean cycle, corrected (McNish-Lincoln, 1949) | 25.4 | 24.8 | 16.7 | 25.5 | 30.3 | 32.0 |
 | Autoregression, 2 years of memory | 28.0 | 30.6 | 19.2 | 31.3 | 38.7 | 40.2 |
-| Autoregression, 5 years | 26.1 | 27.3 | 19.2 | 31.3 | 34.7 | 30.3 |
+| Autoregression, 5 years | 26.1 | 27.3 | 19.2 | 31.3 | 34.7 | 30.2 |
 | **Autoregression, 11 years (chosen)** | **24.4** | **24.6** | 18.1 | 27.3 | 29.9 | 29.4 |
 | State space, one wave | 27.6 | 33.7 | 19.3 | 32.3 | 43.0 | 45.0 |
 | State space, two waves | 27.8 | 35.6 | 20.2 | 35.7 | 47.2 | 43.3 |
