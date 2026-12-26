@@ -68,7 +68,7 @@ def cycles() -> dict:
         "months_until_certain": {
             k: {"least": min(v), "median": float(np.median(v)), "most": max(v)} for k, v in delay.items()
         },
-        "correlations": {k: {n: r(v, 4) for n, v in c.items()} for k, c in pairs.items()},
+        "correlations": {k: {n: v if n == "n" else r(v, 4) for n, v in c.items()} for k, c in pairs.items()},
         "table": [
             {
                 "cycle": c.number,
@@ -153,6 +153,8 @@ def forecasts() -> dict:
     out["test"]["chosen_against_mean_cycle_by_month"] = {
         str(h): {k: r(v) for k, v in evaluate.interval(test, chosen, REFERENCE, slice(h - 1, h)).items()} for h in SHOWN
     }
+    highs = [evaluate.interval(test, chosen, REFERENCE, slice(h, h + 1))["high"] for h in range(evaluate.HORIZON)]
+    out["test"]["months_with_shown_advantage"] = next((h for h, v in enumerate(highs) if v >= 0), len(highs))
     share = evaluate.covered(test, chosen, limits)
     out["band"] = {
         "promised": 0.8,

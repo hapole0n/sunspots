@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it. The data have to be credited to WDC-SILSO, Royal Observatory of Belgium, Brussels."
+title: "sunspots: cycles, spectrum and tested forecasts of the sunspot number"
+type: software
+authors:
+  - family-names: Kropyva
+    given-names: Oleh
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/hapole0n/sunspots"
+references:
+  - type: data
+    title: "Sunspot Number, 13-month smoothed monthly total, version 2.0"
+    authors:
+      - name: "WDC-SILSO, Royal Observatory of Belgium, Brussels"
+    doi: 10.24414/qnza-ac80

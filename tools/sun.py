@@ -2,8 +2,8 @@
 
 The number is defined as ten for every group plus one for every spot, times a factor of the observer. The drawing takes
 the factor as one: groups g and spots s are chosen so that 10 g + s is the rounded number. Below 11 the disc is empty.
-Places, sizes and shapes are drawn at random. Only the usual latitude is taken from what is known about the Sun: high at the
-beginning of a cycle, close to the equator at its end.
+Places, sizes and shapes are drawn at random. Only the usual latitude is taken from what is known about the Sun: high at
+the beginning of a cycle, close to the equator at its end.
 """
 
 from __future__ import annotations

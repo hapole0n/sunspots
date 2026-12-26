@@ -30,12 +30,12 @@ from wykres import NAVY as NAVY_HEX  # noqa: E402
 from wykres import RED as RED_HEX  # noqa: E402
 
 from sunspots import evaluate, spectrum  # noqa: E402
-from sunspots.data import load, month_index, month_name, silso_cycles  # noqa: E402
-from sunspots.models import ALL, SIMPLE, TITLES  # noqa: E402
+from sunspots.data import load, month_index, silso_cycles  # noqa: E402
+from sunspots.models import ALL, TITLES  # noqa: E402
 
 OUT = ROOT / "docs" / "assets"
 FILMS: list[Path] = []  # folder for full films in mp4, set by --films
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 PAPER, LINES, INK = (250, 246, 228), (222, 206, 170), (176, 24, 24)
 CREDIT = "data: WDC-SILSO, CC BY-NC"
 S = load()
@@ -300,7 +300,7 @@ def growing_spectrum() -> None:
     """The periodogram while the series grows from 30 to 277 years."""
     years, values = spectrum.yearly(S)
     shots = []
-    ends = list(range(1779, 2026, 4)) + [2025]
+    ends = [*range(1779, 2025, 4), 2025]
     level = results()["periods"]["ratio_needed_95"]
     for e in ends:
         x = values[years <= e]
