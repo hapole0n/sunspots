@@ -73,7 +73,10 @@ def _file(name: str) -> Path:
 
 
 def parse(text: str) -> Series:
-    """Reads the file of SILSO: year;month;decimal year;value;deviation;observations;definitive. The value -1 means missing."""
+    """Reads the file of SILSO, a value of -1 means missing.
+
+    Columns: year, month, decimal year, value, deviation, number of observations, definitive or provisional.
+    """
     rows = [line.split(";") for line in text.splitlines() if line.strip()]
     months = np.array([int(r[0]) * 12 + int(r[1]) - 1 for r in rows])
     values = np.array([float(r[3]) for r in rows])

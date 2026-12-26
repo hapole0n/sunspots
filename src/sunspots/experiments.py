@@ -46,6 +46,13 @@ def cycles() -> dict:
     length = np.array([c.length for c in whole]) / 12
     top = [c.amplitude for c in found]
     apart = {c.number: c.minimum - t.minimum for c, t in zip(found, table, strict=True) if c.minimum != t.minimum}
+    pairs = {
+        "rise_and_height": correlation([c.rise for c in found], top),
+        "length_and_next_height": correlation([c.length for c in whole], top[1:]),
+        "length_and_height": correlation([c.length for c in whole], top[:-1]),
+        "height_and_next_height": correlation(top[:-1], top[1:]),
+        "minimum_and_height": correlation([s.at(c.minimum) for c in found], top),
+    }
     return {
         "found": len(found),
         "maxima_same_month": sum(c.maximum == t.maximum for c, t in zip(found, table, strict=True)),
@@ -61,13 +68,7 @@ def cycles() -> dict:
         "months_until_certain": {
             k: {"least": min(v), "median": float(np.median(v)), "most": max(v)} for k, v in delay.items()
         },
-        "correlations": {
-            "rise_and_height": correlation([c.rise for c in found], top),
-            "length_and_next_height": correlation([c.length for c in whole], top[1:]),
-            "length_and_height": correlation([c.length for c in whole], top[:-1]),
-            "height_and_next_height": correlation(top[:-1], top[1:]),
-            "minimum_and_height": correlation([s.at(c.minimum) for c in found], top),
-        },
+        "correlations": {k: {n: r(v, 4) for n, v in c.items()} for k, c in pairs.items()},
         "table": [
             {
                 "cycle": c.number,

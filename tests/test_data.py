@@ -1,4 +1,5 @@
 import hashlib
+from itertools import pairwise
 
 import numpy as np
 import pytest
@@ -42,4 +43,4 @@ def test_gap_and_missing_month_are_refused():
 def test_table_of_cycles():
     t = data.silso_cycles()
     assert [c.number for c in t] == list(range(1, 26))
-    assert all(a.minimum < a.maximum < b.minimum for a, b in zip(t, t[1:], strict=False))
+    assert all(a.minimum < a.maximum < b.minimum for a, b in pairwise(t))
