@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunspots"
+version = "1.0.0"
+description = "Sunspot numbers since 1749: cycles, spectrum against red noise, and forecasts tested against simple ones"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND CC-BY-NC-4.0"  # the code, and the data of SILSO inside the package
+license-files = ["LICENSE", "src/sunspots/data/NOTICE.md"]
+authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }]
+keywords = ["sunspots", "solar-cycle", "time-series", "forecasting", "spectral-analysis"]
+classifiers = [
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = ["numpy>=2.0", "scipy>=1.13"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+pictures = ["matplotlib>=3.9", "pillow>=10.3", "nbconvert>=7", "ipykernel>=6"]
+
+[project.scripts]
+sunspots = "sunspots.cli:main"
+
+[project.urls]
+Repository = "https://github.com/hapole0n/sunspots"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sunspots = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# the coursework stays as it was handed in, only the package and its tools are linted
+include = ["src/**/*.py", "tests/**/*.py", "tools/*.py", "notebooks/*.ipynb"]
+extend-exclude = ["tools/style"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "NPY"]
+ignore = ["RUF001", "RUF002", "RUF003"]
