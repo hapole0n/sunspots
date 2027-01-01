@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (26 December 2026)
+## 1.0.0 (1 January 2027)
 
 - Package `sunspots`: data of SILSO with a checksum, search for the cycles, spectrum against red noise, forecasts, command line.
 - Four simple rules and six methods compared at 666 starting months. The method is chosen before 1954 and tested on cycles 19 to 25.
